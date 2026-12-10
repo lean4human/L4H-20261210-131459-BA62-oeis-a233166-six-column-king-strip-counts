@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A height-one array has six cells and may omit labels. For height zero, the separate top-left condition makes the filtered set empty.",
+      "clause": "array-count",
+      "conclusion": "The number a(n) counts the arrays themselves, preserving their cell entries as part of their identity.",
+      "definitions": "A table is a function from Fin n × Fin 6 to Fin 8. The filtered universe contains each satisfying function once.",
+      "dependencies": "The count uses Finset.univ, the Legal predicate and Finset.card. The definitions of Legal and a are entirely local to the frozen Target.",
+      "hypotheses": "The width is fixed to six and every entry is in 0 through 7. The top-left, adjacency and precedence conditions are precisely the components of Legal.",
+      "nonvacuity": "The source displays four actual height-two arrays in EXAMPLE. The positive-height definition describes a finite cardinality for every n.",
+      "quantifiers": "For each positive integer height n, the cardinality ranges over all legal arrays of that height. Lean defines the count for every natural height to supply the formal series.",
+      "scope_and_credit": "OEIS A233166 NAME gives the width-six object, defines the normalization, and calls the representatives unlabelled colourings. Hardin authored the entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indices have free boundaries without wraparound. At height one the only neighbours are horizontal, and a cell never counts as its own neighbour.",
+      "clause": "free-boundary-neighbours",
+      "conclusion": "The two entries are unequal and their values in natural numbers have sum different from seven. This is exclusion of equality and of the complementary value 7 minus the entry.",
+      "definitions": "The two directed inequalities on each coordinate are equivalent to an absolute difference at most one on that coordinate. This covers horizontal, vertical and both diagonal directions.",
+      "dependencies": "The adjacency rule uses arithmetic on the natural values of Fin row and column indices. The complementary sum also uses natural values of Fin 8 entries.",
+      "hypotheses": "The colour restriction applies whenever the cells are distinct and the four coordinate inequalities hold. Row and column indices are ordinary bounded indices.",
+      "nonvacuity": "A horizontal pair in the top row of an OEIS example satisfies the antecedent, so the local colour restrictions act on actual pairs.",
+      "quantifiers": "Lean checks every pair p and q of cells in the rectangle. The pair must consist of distinct cells and satisfy both coordinate bounds.",
+      "scope_and_credit": "Hardin lists the horizontal, vertical, diagonal and antidiagonal directions in NAME. The rule applies to the six-column rectangle in that entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal ranks cannot witness precedence. The first cell can have value 0, and a missing successor colour activates no implication for that colour.",
+      "clause": "strict-row-major-precedence",
+      "conclusion": "The three implications impose precisely the specified predecessors. Colour 7 triggers no precedence rule, and the predicate permits absent colours.",
+      "definitions": "Row-major rank is 6i+j for row i and column j. With columns 0 through 5, comparing ranks is exactly top-to-bottom, left-to-right order.",
+      "dependencies": "Each witness is a cell of the same rectangle. The bounded column range ensures the rank expression agrees with the reading order across row boundaries.",
+      "hypotheses": "An occurrence of 2, 3, 4, 5 or 6 requires an earlier 1. An occurrence of 3, 4 or 5 requires an earlier 2. An occurrence of 4 additionally requires an earlier 3.",
+      "nonvacuity": "The fourth displayed height-two example has first row 0,1,2,3,0,6 and omits both 5 and 7 in the whole array. It illustrates the actual order and optional colours.",
+      "quantifiers": "Every cell p is checked. Each applicable implication requires its own witness q at a strictly earlier position.",
+      "scope_and_credit": "All three predecessor requirements are in Hardin’s OEIS NAME. The target counts their canonical representatives directly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive-height sequence begins with the one-row array count. Zero appears as the constant coefficient through the empty-height interpretation.",
+      "clause": "top-left-and-zero-height",
+      "conclusion": "For n = 0 the row witness is impossible. The filtered universe therefore has cardinality zero and supplies the constant coefficient of the series.",
+      "definitions": "The cell (i, 0) with i.val = 0 is the unique top-left cell whenever the rectangle has a row.",
+      "dependencies": "The zero coefficient follows from the existential in Legal and the filtered cardinality in a. It needs no additional sequence data.",
+      "hypotheses": "For positive height a legal array must take the value zero at that cell. The source index begins at one.",
+      "nonvacuity": "For n = 1 the row zero exists, while Fin 0 is empty. The displayed examples show that the fixed cell condition permits legal positive-height arrays.",
+      "quantifiers": "For each height n the top-left requirement is an existential over Fin n, with the row value required to be zero.",
+      "scope_and_credit": "Hardin’s NAME fixes the top-left entry and OFFSET starts at one. The empty-height convention is explicit in the frozen manuscript’s series setup.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "DATA begins with 236 and OFFSET is 1,1. The closed form begins at two and would give 62 if substituted at one.",
+      "clause": "one-row-value",
+      "conclusion": "The first conjunct asserts the natural-number equality a(1) = 236. It records the exceptional prefix independently of the later closed form.",
+      "definitions": "The term a(1) is the cardinality of the legal functions on Fin 1 × Fin 6 with values in Fin 8, using the same predicate as the rest of the claim.",
+      "dependencies": "The evidence for the requested value is the OEIS DATA line with its OFFSET. In Lean the first conjunct uses the same counting definition a as all later clauses.",
+      "hypotheses": "All literal array restrictions remain in force. At one row, only horizontal neighbours can satisfy the distinct-cell bounds.",
+      "nonvacuity": "A single row with entries 0,1,0,1,0,1 satisfies the defining restrictions and is a member of the finite set being counted.",
+      "quantifiers": "This conjunct is an equality for the specific natural height one. The universal parts of the target occur in later conjuncts.",
+      "scope_and_credit": "The initial value comes from Hardin’s OEIS entry. Barker’s two conjectural formulas have their own attribution in FORMULA.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality includes coefficient zero and the exceptional first coefficient 236. The denominator has constant coefficient one, so the fraction is defined at the level of formal series.",
+      "clause": "rational-formal-series",
+      "conclusion": "In the numerator, 4X multiplies the entire polynomial with coefficients 59, −10304 and 356352 in degrees zero, one and two. The denominator is the product of 1−64X and 1−128X.",
+      "definitions": "PowerSeries.mk uses coefficient a(n) cast to the rationals. PowerSeries.X is the formal indeterminate and Lean multiplication by the inverse expresses the displayed fraction.",
+      "dependencies": "The clause uses Mathlib PowerSeries.mk, X and inverse over ℚ. Equality uses the full series and requires no analytic convergence.",
+      "hypotheses": "The constant coefficient of the count series is zero by the empty-height condition. Each denominator factor has constant coefficient one, so the product has a formal inverse.",
+      "nonvacuity": "The unit constant coefficient of the denominator makes the arithmetic meaningful. The coefficient of X begins with 4 times 59, consistent with the listed nonzero first count.",
+      "quantifiers": "The equality is in the ring of formal power series over the rationals and therefore compares every natural-index coefficient.",
+      "scope_and_credit": "The ordinary generating function is the first formula of the conjecture block attributed to Colin Barker on October 9, 2018.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the expression gives 4096, agreeing with the second OEIS datum. Height one is covered by the separate first conjunct.",
+      "clause": "closed-form-from-two",
+      "conclusion": "The natural cardinality a(n) equals 64^(n−1) multiplied by (2^n+60), with the parentheses and both exponents preserved.",
+      "definitions": "The leading power has base 64 and exponent n minus one. The second factor is the sum of 2 to the power n and 60.",
+      "dependencies": "The equality uses the finite cardinality a and natural-number multiplication, addition and exponentiation. The onset ensures n minus one has its ordinary nonnegative value.",
+      "hypotheses": "The sole additional condition for the universal equality is 2 ≤ n. The same exact normalized count is used at each such height.",
+      "nonvacuity": "The antecedent holds at n = 2 and for arbitrarily large natural heights. The equality applies to the full sequence in that range.",
+      "quantifiers": "The claim quantifies over every natural height at least two. This domain equals the source range n greater than one for indexed heights.",
+      "scope_and_credit": "The closed form and its onset appear on the second formula line inside Colin Barker’s dated conjecture block.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first admissible height n = 4, the predecessors are a(3) and a(2). The listed value for a(3) would disagree with an extension of the recurrence to n = 3.",
+      "clause": "integer-recurrence-from-four",
+      "conclusion": "The target asserts a(n) = 192·a(n−1) − 8192·a(n−2) as an integer equality. The coefficients, negative sign and both lags agree with FORMULA.",
+      "definitions": "The predecessor indices are n−1 and n−2. All three cardinalities are cast to ℤ, so the subtraction uses integer arithmetic.",
+      "dependencies": "The statement uses the shared count a and the natural-to-integer casts before arithmetic. The previous indices use natural subtraction within the stated range.",
+      "hypotheses": "The only additional hypothesis is 4 ≤ n. Both predecessor indices are therefore valid positive heights and lie in the range of the closed form.",
+      "nonvacuity": "Height four satisfies the antecedent. The source lists all three coefficients used at that height, and the target extends beyond the listed prefix.",
+      "quantifiers": "The recurrence holds for every natural height n with 4 ≤ n, exactly n greater than three on the source index domain.",
+      "scope_and_credit": "OEIS A233166 labels this recurrence empirical on the first FORMULA line. That line carries no separate proposer attribution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5b6d44a873609d4bc55204a7e7c5397b53586ba55aa79621141711e56c582146",
+  "repository": "lean4human/L4H-20261210-131459-BA62-oeis-a233166-six-column-king-strip-counts",
+  "reviewer_operation": "site-review-NyZ4JbNKzhddHbOpne_Z88lG9dgh-KP9d9VWoqo9nw8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read the pinned OEIS NAME, DATA, OFFSET, FORMULA, EXAMPLE and CROSSREFS against the actual bilingual publication and the frozen README and Target. The clauses cover the literal width-six domain and count, top-left and empty height, both adjacency exclusions, all three precedence implications, the exceptional first value, the entire formal series, the closed form and the integer recurrence with their respective onsets. The entry itself supplies the array definition and first datum, attributes the generating function and closed form to Barker, and labels the recurrence separately as empirical. Other widths and the variable-width table appear in the cross-references.",
+  "source_digest": "cddf91e198ccfae324563f02343c5e26d650401767b5bd87cf1fb564b9045780",
+  "target_id": "proposition"
+}

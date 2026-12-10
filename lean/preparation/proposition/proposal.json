@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count the $n\\times 6$ arrays with entries in $\\{0,1,\\ldots,7\\}$ and top-left entry $0$.",
+      "id": "array-count",
+      "lean_fragment": "/-- Cardinality of actual functions; the empty-height coefficient is zero. -/\nnoncomputable def HardinA233166.a (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun f : Fin n × Fin 6 → Fin 8 => HardinA233166.Legal f)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two distinct cells are neighbours when their row indices differ by at most one and their column indices differ by at most one. Across each neighbouring pair, the entries must differ and must not sum to $7$. The array has free boundaries.",
+      "id": "free-boundary-neighbours",
+      "lean_fragment": "  (∀ p q, p ≠ q →\n    p.1.val ≤ q.1.val + 1 → q.1.val ≤ p.1.val + 1 →\n    p.2.val ≤ q.2.val + 1 → q.2.val ≤ p.2.val + 1 →\n    f p ≠ f q ∧ (f p).val + (f q).val ≠ 7) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Read the cells row by row from left to right, starting with the top row. Each occurrence of $2,3,4,5,$ or $6$ must have an earlier $1$. Each occurrence of $3,4,$ or $5$ must have an earlier $2$, and each occurrence of $4$ must have an earlier $3$. Colours may be absent, and $7$ has no additional precedence rule. Count the arrays themselves.",
+      "id": "strict-row-major-precedence",
+      "lean_fragment": "  (∀ p,\n    ((f p = 2 ∨ f p = 3 ∨ f p = 4 ∨ f p = 5 ∨ f p = 6) →\n      ∃ q, 6*q.1.val + q.2.val < 6*p.1.val + p.2.val ∧ f q = 1) ∧\n    ((f p = 3 ∨ f p = 4 ∨ f p = 5) →\n      ∃ q, 6*q.1.val + q.2.val < 6*p.1.val + p.2.val ∧ f q = 2) ∧\n    (f p = 4 →\n      ∃ q, 6*q.1.val + q.2.val < 6*p.1.val + p.2.val ∧ f q = 3))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The OEIS index starts at $1$. At height zero the top-left condition has no witness, so the series has constant term $0$.",
+      "id": "top-left-and-zero-height",
+      "lean_fragment": "def HardinA233166.Legal {n : ℕ} (f : Fin n × Fin 6 → Fin 8) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ f (i, 0) = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the formal series let $a(0)=0$ and put $F(X)=\\sum_{n\\ge 0}a(n)X^n$ in $\\mathbb{Q}[[X]]$. Prove that $a(1)=236$ and",
+      "id": "one-row-value",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  HardinA233166.a 1 = 236 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the formal series let $a(0)=0$ and put $F(X)=\\sum_{n\\ge 0}a(n)X^n$ in $\\mathbb{Q}[[X]]$. Prove that $a(1)=236$ and\n$$\nF(X)=\\frac{4X(59-10304X+356352X^2)}{(1-64X)(1-128X)}.\n$$",
+      "id": "rational-formal-series",
+      "lean_fragment": "  (PowerSeries.mk fun n => (HardinA233166.a n : ℚ)) =\n    4*PowerSeries.X*(59-10304*PowerSeries.X+356352*PowerSeries.X^2)*\n      ((1-64*PowerSeries.X)*(1-128*PowerSeries.X))⁻¹ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove also that for every integer $n\\ge 2$,\n$$\na(n)=64^{n-1}(2^n+60).\n$$",
+      "id": "closed-form-from-two",
+      "lean_fragment": "  (∀ n : ℕ, 2 ≤ n → HardinA233166.a n = 64^(n-1)*(2^n+60)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and for every integer $n\\ge 4$, the following recurrence holds in $\\mathbb{Z}$.\n$$\na(n)=192a(n-1)-8192a(n-2).\n$$",
+      "id": "integer-recurrence-from-four",
+      "lean_fragment": "  (∀ n : ℕ, 4 ≤ n → (HardinA233166.a n : ℤ) = 192*(HardinA233166.a (n-1) : ℤ)-8192*(HardinA233166.a (n-2) : ℤ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1c1efc17cd7ec381a9404f73b40a5109ad9bd4ba",
+  "reading": {
+    "en": {
+      "contribution": "The formalization counts literal arrays with free boundaries, specifies the exceptional first value, and states both universal formulas and the entire rational formal series.",
+      "credit": "R. H. Hardin authored OEIS A233166. Colin Barker proposed the generating function and closed form on October 9, 2018. The separate recurrence is marked empirical. The fixed TrureTuring theorem proves the full conjunction.",
+      "motivation": "The entry asks for exact counts of normalized six-column arrays at every height under complementary-colour exclusion and strict first-occurrence rules.",
+      "statement": "For each positive integer $n$, let $a(n)$ count the $n\\times 6$ arrays with entries in $\\{0,1,\\ldots,7\\}$ and top-left entry $0$. Two distinct cells are neighbours when their row indices differ by at most one and their column indices differ by at most one. Across each neighbouring pair, the entries must differ and must not sum to $7$. The array has free boundaries.\n\nRead the cells row by row from left to right, starting with the top row. Each occurrence of $2,3,4,5,$ or $6$ must have an earlier $1$. Each occurrence of $3,4,$ or $5$ must have an earlier $2$, and each occurrence of $4$ must have an earlier $3$. Colours may be absent, and $7$ has no additional precedence rule. Count the arrays themselves.\n\nFor the formal series let $a(0)=0$ and put $F(X)=\\sum_{n\\ge 0}a(n)X^n$ in $\\mathbb{Q}[[X]]$. Prove that $a(1)=236$ and\n$$\nF(X)=\\frac{4X(59-10304X+356352X^2)}{(1-64X)(1-128X)}.\n$$\nProve also that for every integer $n\\ge 2$,\n$$\na(n)=64^{n-1}(2^n+60).\n$$\nand for every integer $n\\ge 4$, the following recurrence holds in $\\mathbb{Z}$.\n$$\na(n)=192a(n-1)-8192a(n-2).\n$$",
+      "title": "OEIS A233166: Counting normalized eight-colour arrays of width six"
+    },
+    "zh": {
+      "contribution": "形式化直接计数采用自由边界的规范数组，保留例外首项、完整有理形式幂级数，以及起始行数分别为二和四的闭式和递推。",
+      "credit": "R. H. Hardin 建立了 OEIS A233166。Colin Barker 于 2018 年 10 月 9 日提出生成函数和闭式。另列的递推式标为经验规律。TrureTuring 的固定 Lean 声明证明四项结论。",
+      "motivation": "互补色相邻限制和严格的首次出现顺序共同决定六列数组的计数，条目提出了适用于任意行数的精确公式。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为满足以下条件的 $n\\times 6$ 数组的个数。数组元素取自 $\\{0,1,\\ldots,7\\}$，左上角为 $0$。两个不同格子在行下标之差和列下标之差的绝对值都不超过 $1$ 时相邻。每对相邻格子的值不同，且两值之和不等于 $7$。数组采用自由边界。\n\n从上到下逐行读取，每行从左向右。每次出现 $2,3,4,5,6$ 中的任一值时，其前面必须出现过 $1$。每次出现 $3,4,5$ 中的任一值时，其前面必须出现过 $2$。每次出现 $4$ 时，其前面必须出现过 $3$。允许颜色缺席，且 $7$ 没有额外的先后限制。直接计数满足条件的数组。\n\n为定义形式幂级数，令 $a(0)=0$，并在 $\\mathbb{Q}[[X]]$ 中令 $F(X)=\\sum_{n\\ge 0}a(n)X^n$。证明 $a(1)=236$，并证明\n$$\nF(X)=\\frac{4X(59-10304X+356352X^2)}{(1-64X)(1-128X)}.\n$$\n还须证明对每个整数 $n\\ge 2$，\n$$\na(n)=64^{n-1}(2^n+60).\n$$\n并证明对每个整数 $n\\ge 4$，下列递推式在 $\\mathbb{Z}$ 中成立。\n$$\na(n)=192a(n-1)-8192a(n-2).\n$$",
+      "title": "OEIS A233166：六列规范化八色数组的计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-131459-BA62-oeis-a233166-six-column-king-strip-counts",
+  "review_scope": {
+    "boundary_cases": "The top-left existential is false at height zero. The first count 236 is a separate conjunct, and the closed form and recurrence begin at two and four respectively.",
+    "correspondence": {
+      "conclusion": "The target conjoins a(1) = 236, the ordinary generating function as a rational formal series identity, the closed form at every height at least two, and the integer recurrence at every height at least four.",
+      "correspondence": "The Fin domains, strict rank comparison, cast to rational coefficients, formal inverse and integer recurrence each implement the corresponding frozen manuscript wording. The substantive formulas agree in both translations.",
+      "definitions": "Legal implements the top-left condition, all neighbour directions with free boundaries, complementary exclusion and three strict row-major precedence implications. The filtered cardinality counts each function once.",
+      "hypotheses": "Height is positive in the OEIS sequence, with zero added for the formal series. The closed form starts at height two and the integer recurrence at height four.",
+      "reviewer": "site-review-NyZ4JbNKzhddHbOpne_Z88lG9dgh-KP9d9VWoqo9nw8",
+      "scope": "The theorem concerns width six in A233166. The entry’s related sequences at other widths and its variable-width table have their own source coordinates.",
+      "source_statement": "OEIS A233166 NAME fixes the literal array class. DATA and OFFSET give a(1), and FORMULA lists the empirical recurrence and the two Barker conjectures."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines Legal and a locally. The proposed positive proof references the fixed TrureTuring result with definitionally matching source definitions.",
+    "domains": "Finite row and column indices specify a rectangle of height n and width six. Entries are Fin 8. Counts are natural, series coefficients rational, and recurrence arithmetic integer.",
+    "nonvacuity": "The source includes legal arrays of height two, the denominator is a unit by its constant coefficient one, and both universal onsets admit arbitrarily large heights.",
+    "preparer": "site-publication-1c1efc17cd7ec381a9404f73b40a5109ad9bd4ba",
+    "reviewer": "site-review-NyZ4JbNKzhddHbOpne_Z88lG9dgh-KP9d9VWoqo9nw8",
+    "source_sha256": "cddf91e198ccfae324563f02343c5e26d650401767b5bd87cf1fb564b9045780",
+    "target_digest": "0541a0c41992f448dea0d18bbceb5b9827d61b4e4476b920f27ebf251f51ef28"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin",
+      "Colin Barker"
+    ],
+    "locator": "OEIS A233166, revision 8. NAME defines the arrays, DATA and OFFSET give the initial value 236 at index 1, and FORMULA gives the empirical recurrence and both conjectures attributed to Colin Barker on October 9, 2018.",
+    "path": "README.md",
+    "prior_credit": "Hardin authored the sequence entry and Barker is credited with the two conjectural formulas. The entry labels the recurrence empirical without a separate attribution on that line. The fixed TrureTuring theorem proves the exceptional first term, the entire rational formal series, the closed formula at all heights at least two, and the integer recurrence at all heights at least four.",
+    "revision": "1c1efc17cd7ec381a9404f73b40a5109ad9bd4ba",
+    "sha256": "cddf91e198ccfae324563f02343c5e26d650401767b5bd87cf1fb564b9045780"
+  },
+  "source_digest": "cddf91e198ccfae324563f02343c5e26d650401767b5bd87cf1fb564b9045780",
+  "sources": {
+    "README.md": {
+      "sha256": "cddf91e198ccfae324563f02343c5e26d650401767b5bd87cf1fb564b9045780"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef HardinA233166.Legal {n : ℕ} (f : Fin n × Fin 6 → Fin 8) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ f (i, 0) = 0) ∧\n  (∀ p q, p ≠ q →\n    p.1.val ≤ q.1.val + 1 → q.1.val ≤ p.1.val + 1 →\n    p.2.val ≤ q.2.val + 1 → q.2.val ≤ p.2.val + 1 →\n    f p ≠ f q ∧ (f p).val + (f q).val ≠ 7) ∧\n  (∀ p,\n    ((f p = 2 ∨ f p = 3 ∨ f p = 4 ∨ f p = 5 ∨ f p = 6) →\n      ∃ q, 6*q.1.val + q.2.val < 6*p.1.val + p.2.val ∧ f q = 1) ∧\n    ((f p = 3 ∨ f p = 4 ∨ f p = 5) →\n      ∃ q, 6*q.1.val + q.2.val < 6*p.1.val + p.2.val ∧ f q = 2) ∧\n    (f p = 4 →\n      ∃ q, 6*q.1.val + q.2.val < 6*p.1.val + p.2.val ∧ f q = 3))\n\n/-- Cardinality of actual functions; the empty-height coefficient is zero. -/\nnoncomputable def HardinA233166.a (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun f : Fin n × Fin 6 → Fin 8 => HardinA233166.Legal f)).card\n\n/-- The full conjunction, with all universal onsets and the exceptional prefix. -/\ndef wishpool_target_prop : Prop :=\n  HardinA233166.a 1 = 236 ∧\n  (PowerSeries.mk fun n => (HardinA233166.a n : ℚ)) =\n    4*PowerSeries.X*(59-10304*PowerSeries.X+356352*PowerSeries.X^2)*\n      ((1-64*PowerSeries.X)*(1-128*PowerSeries.X))⁻¹ ∧\n  (∀ n : ℕ, 2 ≤ n → HardinA233166.a n = 64^(n-1)*(2^n+60)) ∧\n  (∀ n : ℕ, 4 ≤ n → (HardinA233166.a n : ℤ) = 192*(HardinA233166.a (n-1) : ℤ)-8192*(HardinA233166.a (n-2) : ℤ))\n",
+    "state": "preparing",
+    "target_digest": "0541a0c41992f448dea0d18bbceb5b9827d61b4e4476b920f27ebf251f51ef28"
+  },
+  "target_id": "proposition"
+}
