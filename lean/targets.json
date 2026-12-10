@@ -24,6 +24,30 @@
           "value": "这些公式确定六列数组在每个行数下的计数，其中既有互补色相邻限制，也有严格的首次出现顺序。"
         }
       },
+      "review": {
+        "boundary_cases": "The top-left existential is false at height zero. The first count 236 is a separate conjunct, and the closed form and recurrence begin at two and four respectively.",
+        "correspondence": {
+          "conclusion": "The target conjoins a(1) = 236, the ordinary generating function as a rational formal series identity, the closed form at every height at least two, and the integer recurrence at every height at least four.",
+          "correspondence": "The Fin domains, strict rank comparison, cast to rational coefficients, formal inverse and integer recurrence each implement the corresponding frozen manuscript wording. The substantive formulas agree in both translations.",
+          "definitions": "Legal implements the top-left condition, all neighbour directions with free boundaries, complementary exclusion and three strict row-major precedence implications. The filtered cardinality counts each function once.",
+          "hypotheses": "Height is positive in the OEIS sequence, with zero added for the formal series. The closed form starts at height two and the integer recurrence at height four.",
+          "reviewer": "site-review-NyZ4JbNKzhddHbOpne_Z88lG9dgh-KP9d9VWoqo9nw8",
+          "scope": "The theorem concerns width six in A233166. The entry’s related sequences at other widths and its variable-width table have their own source coordinates.",
+          "source_statement": "OEIS A233166 NAME fixes the literal array class. DATA and OFFSET give a(1), and FORMULA lists the empirical recurrence and the two Barker conjectures."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines Legal and a locally. The proposed positive proof references the fixed TrureTuring result with definitionally matching source definitions.",
+        "domains": "Finite row and column indices specify a rectangle of height n and width six. Entries are Fin 8. Counts are natural, series coefficients rational, and recurrence arithmetic integer.",
+        "evidence": {
+          "audit_sha256": "16ed6b72b4df473f8f6e6b0e69be9fd596587cf767a8030dfa40824bb36fea32",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5b6d44a873609d4bc55204a7e7c5397b53586ba55aa79621141711e56c582146"
+        },
+        "nonvacuity": "The source includes legal arrays of height two, the denominator is a unit by its constant coefficient one, and both universal onsets admit arbitrarily large heights.",
+        "preparer": "site-publication-1c1efc17cd7ec381a9404f73b40a5109ad9bd4ba",
+        "reviewer": "site-review-NyZ4JbNKzhddHbOpne_Z88lG9dgh-KP9d9VWoqo9nw8",
+        "source_sha256": "cddf91e198ccfae324563f02343c5e26d650401767b5bd87cf1fb564b9045780",
+        "target_digest": "0541a0c41992f448dea0d18bbceb5b9827d61b4e4476b920f27ebf251f51ef28"
+      },
       "source": {
         "authors": [
           "R. H. Hardin",
@@ -35,7 +59,7 @@
         "revision": "1c1efc17cd7ec381a9404f73b40a5109ad9bd4ba",
         "sha256": "cddf91e198ccfae324563f02343c5e26d650401767b5bd87cf1fb564b9045780"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0541a0c41992f448dea0d18bbceb5b9827d61b4e4476b920f27ebf251f51ef28"
     }
   }
