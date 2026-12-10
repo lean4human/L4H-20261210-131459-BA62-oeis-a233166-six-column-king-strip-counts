@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-131459-BA62-oeis-a233166-six-column-king-strip-counts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ count the $n\\times 6$ arrays with entries in $\\{0,1,\\ldots,7\\}$ and top-left entry $0$. Two distinct cells are neighbours when their row indices differ by at most one and their column indices differ by at most one. Across each neighbouring pair, the entries must differ and must not sum to $7$. The array has free boundaries.\n\nRead the cells row by row from left to right, starting with the top row. Each occurrence of $2,3,4,5,$ or $6$ must have an earlier $1$. Each occurrence of $3,4,$ or $5$ must have an earlier $2$, and each occurrence of $4$ must have an earlier $3$. Colours may be absent, and $7$ has no additional precedence rule. Count the arrays themselves.\n\nFor the formal series let $a(0)=0$ and put $F(X)=\\sum_{n\\ge 0}a(n)X^n$ in $\\mathbb{Q}[[X]]$. Prove that $a(1)=236$ and\n$$\nF(X)=\\frac{4X(59-10304X+356352X^2)}{(1-64X)(1-128X)}.\n$$\nProve also that for every integer $n\\ge 2$,\n$$\na(n)=64^{n-1}(2^n+60).\n$$\nand for every integer $n\\ge 4$, the following recurrence holds in $\\mathbb{Z}$.\n$$\na(n)=192a(n-1)-8192a(n-2).\n$$",
+          "title": "OEIS A233166: Counting normalized eight-colour arrays of width six",
+          "value": "The formulas determine the count at every height for a six-column array with complementary-colour exclusions and strict first-occurrence rules."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为满足以下条件的 $n\\times 6$ 数组的个数。数组元素取自 $\\{0,1,\\ldots,7\\}$，左上角为 $0$。两个不同格子在行下标之差和列下标之差的绝对值都不超过 $1$ 时相邻。每对相邻格子的值不同，且两值之和不等于 $7$。数组采用自由边界。\n\n从上到下逐行读取，每行从左向右。每次出现 $2,3,4,5,6$ 中的任一值时，其前面必须出现过 $1$。每次出现 $3,4,5$ 中的任一值时，其前面必须出现过 $2$。每次出现 $4$ 时，其前面必须出现过 $3$。允许颜色缺席，且 $7$ 没有额外的先后限制。直接计数满足条件的数组。\n\n为定义形式幂级数，令 $a(0)=0$，并在 $\\mathbb{Q}[[X]]$ 中令 $F(X)=\\sum_{n\\ge 0}a(n)X^n$。证明 $a(1)=236$，并证明\n$$\nF(X)=\\frac{4X(59-10304X+356352X^2)}{(1-64X)(1-128X)}.\n$$\n还须证明对每个整数 $n\\ge 2$，\n$$\na(n)=64^{n-1}(2^n+60).\n$$\n并证明对每个整数 $n\\ge 4$，下列递推式在 $\\mathbb{Z}$ 中成立。\n$$\na(n)=192a(n-1)-8192a(n-2).\n$$",
+          "title": "OEIS A233166：六列规范化八色数组的计数",
+          "value": "这些公式确定六列数组在每个行数下的计数，其中既有互补色相邻限制，也有严格的首次出现顺序。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin",
+          "Colin Barker"
+        ],
+        "locator": "OEIS A233166, revision 8. NAME defines the arrays, DATA and OFFSET give the initial value 236 at index 1, and FORMULA gives the empirical recurrence and both conjectures attributed to Colin Barker on October 9, 2018.",
+        "path": "README.md",
+        "prior_credit": "Hardin authored the sequence entry and Barker is credited with the two conjectural formulas. The entry labels the recurrence empirical without a separate attribution on that line. The fixed TrureTuring theorem proves the exceptional first term, the entire rational formal series, the closed formula at all heights at least two, and the integer recurrence at all heights at least four.",
+        "revision": "1c1efc17cd7ec381a9404f73b40a5109ad9bd4ba",
+        "sha256": "cddf91e198ccfae324563f02343c5e26d650401767b5bd87cf1fb564b9045780"
+      },
+      "state": "preparing",
+      "target_digest": "0541a0c41992f448dea0d18bbceb5b9827d61b4e4476b920f27ebf251f51ef28"
+    }
+  }
 }
